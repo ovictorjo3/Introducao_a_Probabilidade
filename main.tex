@@ -1,0 +1,345 @@
+\documentclass[12pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage{ragged2e}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{setspace}
+\setbeamertemplate{caption}[numbered]
+\usepackage{hyperref}
+
+
+\addtobeamertemplate{block begin}{}{\justifying}
+\addtobeamertemplate{block alerted begin}{}{\justifying}
+\addtobeamertemplate{block example begin}{}{\justifying}
+\let\raggedright\justifying         
+\AtBeginEnvironment{frame}{\justifying} 
+
+\newcounter{questao} 
+
+\newcommand{\novaquestao}[2][]{%
+  \stepcounter{questao}%
+  \begin{frame}{Questão \thequestao\ifx&#1&\else\ -- #1\fi}%
+  \justifying
+  #2
+  \end{frame}%
+}
+
+
+\author[Joao Victor \& Prof. Luiz Claudio]{% 
+Joao Victor\inst{1} \and Prof. Luiz Claudio\inst{2}}
+\title{Introdução à Probabilidade}
+\institute[]{% 
+  \textsuperscript{1} Instituto Federal do Amazonas (IFAM) \\
+  \textsuperscript{2} CETi Bilíngue Gilberto Mestrinho de Medeiros Raposo (CETi)
+}
+\date{\today} 
+\titlegraphic{\includegraphics[width=0.3\textwidth]{imagens/logo.png}}
+
+%\subject{}
+
+% ---------------------------------------------------------
+
+\begin{document}
+    \onehalfspacing 
+
+    \begin{frame}
+        \titlepage
+    \end{frame}
+
+    \section{Introdução - Probabilidade}
+
+        \begin{frame}{Introdução}
+            \begin{block}{{O problema dos pontos}}
+            Num jogo entre duas equipes, as apostas somam 22 ducados (uma moeda antiga) e são necessários 60 pontos para que uma delas seja vencedora. Sendo o jogo interrompido quando uma equipe tem 50 pontos e a outra 30, como se pode dividir as apostas entre as duas equipes?
+            \end{block}
+        \end{frame}
+
+        \begin{frame}{Introdução}
+
+
+            \begin{block}{Princípio das gavetas de Dirichlet}
+                Se $n$ objetos forem colocados em no máximo, $n-1$ gavetas, então pelos menos uma delas conterá pelo menos dois objetos.
+            \end{block}
+    
+            \pause 
+    
+            \begin{block}{Paradoxo do Monty Hall}
+                Imagine que você está de frente para três portas numeradas - 1, 2 e 3 - e o apresentador diz: 
+                - Atrás de uma dessas portas tem um carro; mas atrás de cada uma das outras duas tem um bode. 
+                Escolha uma porta e leve para casa o que estiver atrás dela. \href{https://ovictorjo3.github.io/MontyHallProblem/}{\textit{(bora jogar)}}
+            \end{block}
+
+        \end{frame}
+
+    \section{Conceito}
+
+        \begin{frame}{Experimento Aleatório}
+
+            \begin{block}{Definição 1}
+                É qualquer experimento cujo resultado não se consegue prever.
+            \end{block}
+
+            \pause
+    
+            \begin{block}{Definição 2}
+                De outra forma, ainda que repetido em condições iguais ou muito semelhantes, um mesmo experimento aleatório pode apresentar resultados distintos.
+            \end{block}    
+        \end{frame}
+
+        \begin{frame}{Experimento Aleatório}
+            Centraremos nossas discussões em torno dos três experimentos aleatórios seguintes:
+    
+            \begin{enumerate}[a]
+                \item Lançar uma moeda e observar sua face virada para cima.
+                \item Lançar um dado e observar sua face virada para cima.
+                \item Sortear uma carta de baralho e observar o seu naipe \\ $\left\{ copas\ , espadas\ , paus\ , ouros \right\}$
+            \end{enumerate}
+        \end{frame}
+
+        \begin{frame}{Espaço amostral}
+
+            \begin{block}{Definição}
+                É o conjunto de todos os resultados possíveis de um experimento aleatório.
+            \end{block}
+
+            \pause
+    
+            \begin{alertblock}{Observação}
+                Conforme a definição acima deixa claro, cada experimento aleatório tem um espaço amostral correspondente a si. 
+                Em geral, utilizamos a letra grega maiúscula $\Omega$ (lê-se \textit{ômega}) para representar o espaço amostral 
+                referente a um experimento aleatório fixado.
+            \end{alertblock}
+    
+        \end{frame}
+
+        \begin{frame}{Espaço amostral}
+            Continuando o exemplo anterior, temos:
+
+            \begin{enumerate}[a]
+                \item $\Omega = \left\{K\ , C \right\}$ como espaço amostral relativo ao experimento aleatório de lançamento de uma moeda: Aqui usamos K para representar 'Cara', e C representar 'Coroa'.
+                \item $\Omega = \left\{1,2,3,4,5,6\right\}$ como espaço amostral para o lançamento de um dado de seis faces.
+                \item $\Omega = \left\{ copas\ , espadas\ , paus\ , ouros \right\}$ como espaço amostral relativo ao sorteio de uma carta de baralho.
+            \end{enumerate}
+    
+        \end{frame}
+
+        \begin{frame}{Espaço amostral}
+
+            \begin{alertblock}{Observação 2}
+            Um espaço amostral é considerado \textbf{equiprovável} quando cada evento formado por um único elemento do espaço amostral tem a mesma possibilidade de ocorrer.
+            \end{alertblock}
+            
+            \justifying
+            Exemplo 1: No lançamento de um dado comum e honesto com $\Omega = \left\{ 1,2,3,4,5,6 \right\}$, todos os números têm a mesma possibilidade de serem sorteados. Nesse caso, o experimento de lançar um dado honesto tem espaço amostral equiprovável.
+        \end{frame}
+
+        \begin{frame}{Espaço amostral}
+            \justifying
+            Exemplo 2: Se no experimento “sortear uma bola de uma urna” em que houver mais bolas azuis do que vermelhas, 
+            a possibilidade de sortear uma bola azul é maior do que a de sortear uma bola vermelha, o que implica um espaço amostral não equiprovável, pois a possibilidade de retirarmos uma bola vermelha ou uma bola azul não são iguais.
+
+            \begin{center}
+                \includegraphics[scale=0.5]{imagens/espaco-amostral.png}
+            \end{center}
+    
+    
+        \end{frame}
+
+        \begin{frame}{Evento}
+    
+            \begin{block}{Definição}
+                É um subconjunto qualquer do espaço amostral.
+            \end{block}
+
+            \pause
+
+            \begin{alertblock}{Observação}
+                Veja, então, que um evento é um conjunto formado por alguns dos possíveis resultados de um experimento, sendo uma possibilidade o evento nulo, isto é, o conjunto vazio $\emptyset$.
+            \end{alertblock}
+    
+        \end{frame}
+
+        \begin{frame}{Evento}
+            \justifying
+            Continuando os exemplos anteriores, temos:
+
+            \begin{enumerate}[a]
+                \item Em relação ao lançamento da moeda, o evento 'ocorrer cara' corresponde ao conjunto $\left\{K\right\}$
+                \item Em relação ao lançamento de um dado de seis faces, o evento 'ocorrer um número primo' corresponde ao conjunto $\left\{2,3,5\right\}$
+                \item Em relação ao sorteio de um a carta de baralho, o evento 'ocorrer um naipe vermelho' corresponde ao conjunto $\left\{ouros\ , copas\right\}$
+            \end{enumerate}
+    
+        \end{frame}
+
+        \begin{frame}{Evento}
+
+            \begin{alertblock}{Observação 2}
+                Veja que um mesmo evento pode ser descrito de várias maneiras diferentes. Por exemplo, o evento 'ocorrer cara' descrito acima é igual ao evento 'não ocorrer coroa', ao passo que o evento 'ocorrer um número primo' (no lançamento de um dado comum, de seis faces) é igual ao evento 'ocorrer o número dois, três ou cinco'.
+            \end{alertblock}
+    
+        \end{frame}
+
+        \begin{frame}{Aplicação}
+            \justifying
+            Exercício 1. Um dado é lançado e o número da face voltada para cima é anotado.
+
+            \begin{enumerate}[a]
+                \item Descreva $\Omega$
+                \item Qual é o evento $E_{1}$ "o número obtido é múltiplo de 3"?
+                \item Qual é o evento $E_{2}$ "o número obtido não é primo"?
+            \end{enumerate}
+        \end{frame} 
+
+        \begin{frame}{Aplicação}
+            \justifying
+            Exercício 2. A Confederação Brasileira de Futebol (CBF) realizou um sorteio para
+            decidir em qual região do país seria disputado um torneio internacional. Determine o espaço amostral
+            desse experimento.
+        \end{frame}
+
+        \begin{frame}{Aplicação}
+            \justifying
+            Exercício 3. Uma moeda é lançada duas vezes sucessivamente e observa-se a sequência de faces obtidas. Determine:
+
+            \begin{enumerate}[a]
+                \item $\Omega$
+                \item O evento E "ocorrer ao menos uma cara"
+            \end{enumerate}
+            
+        \end{frame}
+
+        \begin{frame}{Frequência relativa}
+            \begin{block}{Definição}
+                A \textbf{frequência relativa} de um evento E (dentro de uma série de experimentos), denotada por $f_{E}$ , é o número obtido pela divisão da quantidade de vezes em que o evento ocorre (ou seja, em que o resultado obtido pertence ao conjunto E) pelo total de vezes que o experimento foi realizado.
+            \end{block}
+
+        \end{frame}
+
+
+        \begin{frame}{Frequência relativa}
+        
+            \justifying
+            Considere um dado viciado de seis faces, lançado 50 vezes. A tabela a seguir apresenta as contagens por face e a frequência relativa de cada uma.
+
+            \begin{center}
+                \includegraphics[scale=0.35]{imagens/frequencia-relativa.png}
+            \end{center} Claramente, para qualquer evento E, o valor de $f_{E}$ satisfaz $0 \leq f_{E} \leq 1.$
+
+        \end{frame}
+    \section{Probabilidade}
+
+        \begin{frame}{Probabilidade}
+            \begin{block}{O que é probabilidade?}
+                Consideremos um experimento aleatório cujo espaço amostral é $\Omega = \left\{ a_{1},a_{2},a_{3}, ..., a_{k} \right\}$.
+                Chamamos de $p(a_{i})$ a \textit{probabilidade} de o evento elementar $a_{i}$ ocorrer.
+            \end{block}
+        \end{frame}
+
+        \begin{frame}{Critérios probabilísticos}
+            Os itens a seguir devem ser observados.
+
+            \begin{enumerate}[I]
+                \item $p(a_{i})$ é suficientemente próximo da frequência relativa do evento $a_i$,
+                quando o experimento é repetido um número grande de vezes.
+
+                \item A probabilidade de um evento ocorrer é a soma das probabilidades dos seus elementos.
+                \item $0 \leq p(a_1) \leq 1$; $0 \leq p(a_2) \leq 1$; ... , $0 \leq p(a_k) \leq 1$;
+                \item $p(a_1)+p(a_2)+p(a_3)+...+p(a_k)=1$
+                
+            \end{enumerate}
+        \end{frame}
+
+        \begin{frame}{Probabilidade em espaços amostrais equiprováveis}
+
+            \justifying
+            Consideremos $E$ um evento de $\Omega$; formado por r elementos $(r \leq k)$, isto é,
+            $E = \left\{ a_{1},a_{2},a_{3}, ..., a_{k} \right\}$. Temos:
+
+            \begin{center}
+                $p(E)=\dfrac{r}{k}=\dfrac{n\acute{u}mero\ de\ elementos\ de\ E}{n\acute{u}mero\ de\ elementos\ de\ \Omega}=\dfrac{n(E)}{n(\Omega)}$
+            \end{center} 
+
+            \alert{Ou seja, o quociente entre o número de casos favoráveis (caso que nos interesam) e o número de casos possíveis (total de casos)}
+        \end{frame}
+
+    \section{Aplicações}
+
+        \novaquestao[UFAM PSC 2017]{
+            Uma caixa contém 11 bolas, cada uma numerada de 0 até 10. Se retirarmos uma bola da 
+            caixa ao acaso, a probabilidade de o número desta bola ser par é:
+
+            \begin{enumerate}[a]
+                \item $40\%$
+                \item $45,46\%$
+                \item $50\%$
+                \item $54,54\%$  %
+                \item $60\%$
+            \end{enumerate}
+        }
+
+        \novaquestao[Vunesp, adaptado]{Certo jogo consiste de um dispositivo eletrônico, na forma de um círculo, dividido em 10 setores 
+            numerados de 1 a 10. Em cada jogada um único setor do disco se ilumina. O dispositivo foi 
+            programado de forma que para quaisquer números pares m e n, a 
+            probabilidade de que m seja iluminado é igual à probabilidade de que n seja
+            iluminado. O mesmo vale para quaisquer dois números ímpares. Por outro lado, 
+            se m é ímpar e n é par, então a probabilidade de m ser iluminado é o dobro
+            da probabilidade de n ser iluminado. Qual a probabilidade do número 2 ser
+            iluminado? E do número 3? Qual a probabilidade do número iluminado ser primo?}
+
+        \novaquestao[]{No lançamento de um dado viciado, a probabilidade de sair qualquer número
+            é diretamente proporcional a esse número. Calcule a probabilidade de sair um
+            número:
+
+            \begin{enumerate}[a]
+                \item par
+                \item maior que 4
+            \end{enumerate}
+        }
+        
+        \novaquestao[]{No lançamento de um dado honesto, qual a probabilidade de sair:
+
+            \begin{enumerate}[a]
+                \item o número 5
+                \item um número maior que 4
+            \end{enumerate}
+        }
+
+        \novaquestao[]{
+            Em um grupo de 80 pessoas, todas de Minas Gerais, 53 conhecem o Rio de Janeiro, 38 conhecem São Paulo e 21 já estiveram nas duas cidades. Uma pessoa do grupo é escolhida
+            ao acaso. Qual é a probabilidade de que ela tenha visitado apenas uma dessas cidades?
+        }
+
+        \novaquestao[FEEQ-CE]{
+            A capacidade de sentir o gosto de uma substância amarga chamada feniltiocarbamida (PTC) 
+            deve-se a um gene dominante. A probabilidade de um casal (sensível a 
+            essa substância e heterozigótico) ter um filho do sexo feminino e sensível 
+            ao PTC é:
+
+            \begin{enumerate}[a]
+                \item {1}/{4}
+                \item {1}/{8}
+                \item {3}/{4}
+                \item {3}/{8} %
+                \item {1}/{5}
+            \end{enumerate}
+        }
+
+        \novaquestao[]{
+            Marcos e Paulo fazem parte de um grupo de 10 pessoas que serão dispostas
+            aleatoriamente em fila. Qual a probabilidade de haver exatamente 4 pessoas entre Marcos
+            e Paulo?
+        }
+
+
+
+       
+
+\end{document}

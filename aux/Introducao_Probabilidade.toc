@@ -1,0 +1,5 @@
+\babel@toc {brazil}{}\relax 
+\beamer@sectionintoc {1}{Introdução - Probabilidade}{2}{0}{1}
+\beamer@sectionintoc {2}{Conceito}{5}{0}{2}
+\beamer@sectionintoc {3}{Probabilidade}{22}{0}{3}
+\beamer@sectionintoc {4}{Aplicações}{25}{0}{4}
