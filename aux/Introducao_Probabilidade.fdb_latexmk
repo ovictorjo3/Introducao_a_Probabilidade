@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1756681743.60672 "/home/ovictorjo/Downloads/Introdução_à_Probabilidade/main.tex" "build/Introducao_Probabilidade.pdf" "Introducao_Probabilidade" 1756681747.55673 0
+["pdflatex"] 1756691459.37181 "/home/ovictorjo/Downloads/Introdução_à_Probabilidade/main.tex" "Introducao_Probabilidade.pdf" "Introducao_Probabilidade" 1756691463.53051 0
   "/etc/texmf/web2c/texmf.cnf" 1748796460.87279 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/ovictorjo/Downloads/Introdução_à_Probabilidade/main.tex" 1756681742.61799 14455 779d7dfd4364d253580f4c255d96cb4d ""
+  "/home/ovictorjo/Downloads/Introdução_à_Probabilidade/main.tex" 1756691459.07295 16699 6eb5c75b0bc5700cbdf9e092fbe7c8dd ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecsi1200.tfm" 1136768653 3584 76f906ed3d5c5ef20a2687ba265e1ef9 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecss0500.tfm" 1136768653 3584 3cb5b0e5e7e89823423413806ab1d938 ""
@@ -217,19 +217,19 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1748796475.8272 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1748796563 8214598 63648d2b0e3aef3cd84bdc736277c243 ""
-  "aux/Introducao_Probabilidade.aux" 1756681747.39523 5168 5eeb952ecf0a0b1b7489bd35094e6355 "pdflatex"
-  "aux/Introducao_Probabilidade.nav" 1756681747.39723 3349 e82068b23369db86d9a12a79f5c5d51a "pdflatex"
-  "aux/Introducao_Probabilidade.out" 1756681747.39723 475 e6124aaddc5817ab66cda7f51ced51c8 "pdflatex"
+  "aux/Introducao_Probabilidade.aux" 1756691463.38093 5940 460e5c4c49ed6a694a96400d3f840ceb "pdflatex"
+  "aux/Introducao_Probabilidade.nav" 1756691463.38345 3905 88a06ab497a229f28bb23db404c81b06 "pdflatex"
+  "aux/Introducao_Probabilidade.out" 1756691463.38245 475 e6124aaddc5817ab66cda7f51ced51c8 "pdflatex"
   "imagens/espaco-amostral.png" 1756677344 10402 c3292b7df0e46f55d10dfb51a1189151 ""
   "imagens/frequencia-relativa.png" 1756677344 33361 ea3801a88b1e2b89c60b4b94b54d5b9a ""
   "imagens/logo.png" 1756677344 17577 46e891e2d1dc509012a041e4ed5ead92 ""
-  "main.tex" 1756681742.61799 14455 779d7dfd4364d253580f4c255d96cb4d ""
+  "main.tex" 1756691459.07295 16699 6eb5c75b0bc5700cbdf9e092fbe7c8dd ""
   (generated)
+  "Introducao_Probabilidade.pdf"
   "aux/Introducao_Probabilidade.aux"
   "aux/Introducao_Probabilidade.log"
   "aux/Introducao_Probabilidade.nav"
   "aux/Introducao_Probabilidade.out"
   "aux/Introducao_Probabilidade.snm"
   "aux/Introducao_Probabilidade.toc"
-  "build/Introducao_Probabilidade.pdf"
   (rewritten before read)
